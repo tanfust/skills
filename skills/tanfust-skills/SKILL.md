@@ -1,6 +1,6 @@
 ---
 name: tanfust-skills
-description: Index and router for the Tanfust skills pack, production procedures for Supabase multi-tenancy and RLS, Supabase auth emails, Paddle domain verification and webhooks, RevenueCat entitlements in Supabase, and agent-readable websites. Use this whenever the work involves Supabase, Postgres row level security, organizations or tenants, memberships and invites, Supabase Auth emails, config.toml, Paddle website approval or refund policy pages, Paddle webhooks or licences, RevenueCat entitlements or paywalls, llms.txt, markdown for agents, Content-Signal or an MCP server on a site, so the specific skill gets loaded instead of guessing from first principles. Load it even when the request sounds small, because the failures in this territory are silent or cost a week.
+description: Index and router for the Tanfust skills pack, production procedures for Supabase multi-tenancy and RLS, Supabase auth emails, Paddle domain verification and webhooks, RevenueCat entitlements in Supabase, agent-readable websites, and wedding photo work in TanFrame. Use this whenever the work involves Supabase, Postgres row level security, organizations or tenants, memberships and invites, Supabase Auth emails, config.toml, Paddle website approval or refund policy pages, Paddle webhooks or licences, RevenueCat entitlements or paywalls, llms.txt, markdown for agents, Content-Signal or an MCP server on a site, or culling, editing, retouching or safety-checking a shoot in TanFrame, so the specific skill gets loaded instead of guessing from first principles. Load it even when the request sounds small, because the failures in this territory are silent or cost a week.
 ---
 
 # Tanfust skills
@@ -17,16 +17,21 @@ Procedures extracted from production work, not summaries of documentation. Each 
 | Paddle webhooks, notification destinations, `transaction.completed`, `adjustment.*`, `Paddle-Signature`, licences and download tokens, refunds or chargebacks not revoking access, the Paddle simulator | `paddle-webhooks` |
 | RevenueCat webhooks, `entitlements` table, `app_user_id`, paywall or subscription states, premium rows gated by RLS, `INITIAL_PURCHASE`, `EXPIRATION`, `BILLING_ISSUE`, `TRANSFER` | `revenuecat-supabase-entitlements` |
 | `llms.txt`, markdown mirror or `Accept: text/markdown`, Content-Signal in `robots.txt`, `Link` headers, agent-friendly 404s, MCP server card on a marketing site, isitagentready.com or is-agentic.com | `agent-readable-site` |
+| Culling a shoot in TanFrame, close calls, blinks and blur, a target number of keepers, `propose_cull` | `tanframe-cull-wedding` |
+| Editing RAWs or matching a scene in TanFrame, Edit Recipes, `render_preview`, `propose_edit_recipe`, `batch_propose_recipes` | `tanframe-edit-wedding` |
+| Skin, eyes, teeth, shine or Smart Masks on portraits in TanFrame | `tanframe-retouch-portraits` |
+| The photographer's own learned style in TanFrame, `list_styles`, `propose_style_recipes` | `tanframe-style-match` |
+| Formatting a memory card, backups, missing files or delivery readiness in TanFrame, `check_storage_safety` | `tanframe-shoot-safety-audit` |
 
-If more than one applies, load them all. They are written to compose: the RLS skill defines the tenant boundary, `paddle-webhooks` and `revenuecat-supabase-entitlements` write licences and entitlements inside it, and `supabase-auth-emails` sits on the same `supabase/config.toml`.
+If more than one applies, load them all. They are written to compose: the RLS skill defines the tenant boundary, `paddle-webhooks` and `revenuecat-supabase-entitlements` write licences and entitlements inside it, and `supabase-auth-emails` sits on the same `supabase/config.toml`. The TanFrame skills stand apart from those and follow the order of a wedding: audit the cards, cull, match the style or edit by scene, then retouch.
 
 ## Shared conventions
 
 Every skill in this pack assumes:
 
 - **Verification is part of the task.** Do not report a security or payments change as done without running the check the skill specifies.
-- **Declarative schema first.** Author schema under `supabase/schemas/`, generate migrations with `supabase db diff -f <name>`, review the generated SQL before committing.
-- **Least privilege by default.** Revoke before granting. Name the role on every policy. Assume the anon key is public, because it is.
+- **Declarative schema first**, for the Supabase skills. Author schema under `supabase/schemas/`, generate migrations with `supabase db diff -f <name>`, review the generated SQL before committing.
+- **Least privilege by default.** Propose, and let the owner accept. In SQL, revoke before granting. Name the role on every policy. Assume the anon key is public, because it is.
 - **Narrow over clever.** If a procedure needs a paragraph of caveats to stay correct, the design is wrong. Change the design.
 
 ## What these skills do not do

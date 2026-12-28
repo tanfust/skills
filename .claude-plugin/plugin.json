@@ -2,7 +2,7 @@
     "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
     "name": "tanfust-skills",
     "version": "0.3.0",
-    "description": "Production procedures for Supabase multi-tenancy and RLS, Supabase auth emails, Paddle domain verification and webhooks, RevenueCat entitlements, and agent-readable sites, extracted from shipped work. Each skill ends in a verification step.",
+    "description": "Production procedures for Supabase multi-tenancy and RLS, Supabase auth emails, Paddle domain verification and webhooks, RevenueCat entitlements, and agent-readable sites, plus TanFrame skills for wedding photographers (culling, RAW editing, portrait retouching, style matching and shoot safety). Each skill ends in a verification step.",
     "author": {
         "name": "Wassim Benromdhane",
         "url": "https://tanfust.com"
@@ -25,6 +25,10 @@
         "webhooks",
         "llms-txt",
         "mcp",
-        "agent-readiness"
+        "agent-readiness",
+        "tanframe",
+        "wedding-photography",
+        "photo-culling",
+        "raw-editing"
     ]
 }
