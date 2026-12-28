@@ -14,6 +14,8 @@ A skill is merged only if it passes all five tests. Four out of five is a reject
 | 4 | Narrow enough to name in three words | `<vendor>-<noun>-<qualifier>`. If the name could title a whole documentation site, it is too broad. |
 | 5 | It ends in verification | The last section says what to run, what result counts as pass, and what to report. |
 
+Skills for Tanfust's own products (`tanframe-*`) meet test 2 differently: they are verified against the shipping product. See [First-party Tanfust product skills](skills-framework.md#first-party-tanfust-product-skills-tanframe-).
+
 Put the evidence for tests 1 to 3 in the PR description. Reviewers do not guess at it.
 
 ## Closed on sight

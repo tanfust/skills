@@ -6,11 +6,11 @@ The rules that decide what gets into this repo, how it is written, and when it i
 
 A procedure for a piece of work that has been done in production at least three times, covering the part where the vendor's documentation stops and the sequencing starts, ending in a check that proves the work landed.
 
-That sentence is the whole standard. Everything below is it, expanded.
+That sentence is the whole standard for general skills. Everything below is it, expanded. Skills for Tanfust's own products replace the "three times" part with a check against the shipping product, as set out in [First-party Tanfust product skills](#first-party-tanfust-product-skills-tanframe-).
 
 ## Admission: the five tests
 
-A skill ships only if it passes all five. Four out of five is a rejection, not a compromise.
+A skill ships only if it passes all five. Four out of five is a rejection, not a compromise. First-party product skills take a different test 2 and the same other four.
 
 ### 1. Procedure, not documentation
 
@@ -50,6 +50,24 @@ This is the test that most skills in the wild fail, and it is the one that makes
 
 Test: read the last section. If it does not tell the agent what to run and what result means pass, the skill is not finished.
 
+## First-party Tanfust product skills (`tanframe-*`)
+
+The pack holds two kinds of skill, admitted on different evidence.
+
+**General skills** cover SaaS and infrastructure: Supabase, Paddle, RevenueCat, agent-readable sites. They need evidence from three production projects, and stay vendor-neutral where possible. Nothing in this section loosens that.
+
+**First-party product skills** teach an agent to work inside a product Tanfust ships, such as `tanframe-*` for TanFrame. They are explicitly welcome here. Three separate projects cannot exist for one product, so the evidence is the product itself. A first-party skill is admitted when:
+
+1. **It was verified against the shipping product.** Every tool, field, command and error message it names was checked against the released binary or its MCP server, not a development branch or a plan. The changelog line names the version.
+2. **What was not run is declared.** Anything taken from source or documentation alone is listed in the PR.
+3. **It invents nothing.** It claims no ability the product lacks, and it states what the product leaves to the person using it.
+4. **It ends in a concrete check.** The agent asks the product again and compares the answer with a stated pass condition.
+5. **It says it needs the product.** The README lists it apart from the general skills and names the product as a requirement.
+
+Tests 1, 3, 4 and 5 still apply. For test 1, the product's own guide counts as the vendor documentation. An advertisement is still rejected: the skill must help someone who already has the product finish a real task.
+
+When a release changes a tool, field or message that a skill names, check the skill against that release and update it.
+
 ## Anti-patterns
 
 Rejected on sight, regardless of quality:
@@ -59,7 +77,7 @@ Rejected on sight, regardless of quality:
 - **Personality and style skills.** They install well and teach nothing. Not this pack's positioning.
 - **Aspirational skills.** Procedures for work not yet shipped. See test 2.
 - **Kitchen-sink skills.** One skill covering auth, storage, and payments. Split it or drop it.
-- **Skills that need the product to work.** A free skill that is a demo for a paid boilerplate is an advertisement, and readers can tell. The skill must be complete on its own.
+- **General skills that need a product to work.** A free skill that is a demo for a paid boilerplate is an advertisement, and readers can tell. The skill must be complete on its own. First-party product skills are the one exception, under the rules above.
 
 ## Anatomy
 
@@ -132,7 +150,7 @@ Use this when evaluating a candidate, whether it is new or being moved in from e
 | # | Test | Pass means |
 | --- | --- | --- |
 | 1 | Procedure not documentation | At least one named thing that is not in the vendor docs |
-| 2 | Three times in production | Three projects named |
+| 2 | Three times in production | Three projects named. First-party: product version named, unrun parts declared |
 | 3 | Silent or expensive failure | The path from mistake to customer is describable |
 | 4 | Narrow name | Three words, one seam |
 | 5 | Ends in verification | Command, pass condition, report shape all present |
@@ -157,6 +175,6 @@ A rejection is cheap and reversible. A weak skill in a small pack is not: the pa
 
 ## Scope of the pack
 
-This repo covers the seams in shipping a production SaaS: tenancy and data access, payments and entitlements, transactional email, and making a product legible to agents.
+This repo covers the seams in shipping a production SaaS: tenancy and data access, payments and entitlements, transactional email, and making a product legible to agents. It also covers working inside Tanfust's own products, under the first-party rules above.
 
 It does not cover general engineering methodology, code style, project management, or anything an agent already does competently. Those are other people's packs and they are better at them.

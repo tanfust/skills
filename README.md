@@ -63,7 +63,7 @@ The full multi-tenant schema, the fulfilment tables, and the entitlement sync ar
 
 ## Contributing
 
-Issues and PRs welcome, with one rule that decides everything: a skill gets merged if it is a procedure someone has run in production at least three times, and it defines how to verify the result. Skills that restate documentation get closed, politely.
+Issues and PRs welcome, with one rule that decides everything: a skill gets merged if it is a procedure someone has run in production at least three times, and it defines how to verify the result. Skills for Tanfust's own products are verified against the shipping product instead. Skills that restate documentation get closed, politely.
 
 The full standard is in [skills-framework.md](skills-framework.md), the short version in [CONTRIBUTING.md](CONTRIBUTING.md). Run `python3 scripts/validate.py` before pushing; CI runs the same checks. Security problems in a skill's advice go to the address in [SECURITY.md](SECURITY.md), not a public issue.
 

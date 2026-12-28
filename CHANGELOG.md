@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Changed
 
 - Manifests, the README and the `tanfust-skills` router list the TanFrame skills.
+- `skills-framework.md`: a first-party category for skills about Tanfust's own products (`tanframe-*`), admitted on verification against the shipping product instead of three production projects. The bar for general skills is unchanged.
 
 ### Security
 
