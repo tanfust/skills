@@ -18,6 +18,7 @@ Each skill here is a procedure extracted from production work, not a summary of 
 ```bash
 npx skills add tanfust/skills
 npx skills add tanfust/skills --skill supabase-multi-tenant-rls
+npx skills add tanfust/skills --skill tanframe-cull-wedding
 ```
 
 Works with Claude Code, Cursor, Codex, Copilot, Windsurf, Gemini, Cline, opencode, Zed and the rest.
@@ -39,6 +40,20 @@ Copy the skill directory into `~/.claude/skills/` or your agent's equivalent.
 | [`tanfust-skills`](skills/tanfust-skills) | Index and routing for the pack. |
 
 `supabase-auth-emails` used to live in its own repository; its history was merged into this one.
+
+### TanFrame skills, for photographers
+
+These work inside [TanFrame](https://tanframe.app), a desktop app for wedding photographers, through its built-in MCP server. They need the app: open it once, then click **AI agent** for the set-up of your client. The agent reads, draws previews and proposes. It never accepts, saves, exports or deletes, and never touches Google Drive. You review every proposal in TanFrame.
+
+| Skill | What it covers |
+| --- | --- |
+| [`tanframe-cull-wedding`](skills/tanframe-cull-wedding) | A first pass, moment by moment. Which close calls to look at, blink and blur flags as hints, a target count that does not empty part of the day, and a check that every moment still has a photo. |
+| [`tanframe-edit-wedding`](skills/tanframe-edit-wedding) | One look per scene. An anchor frame, each photo's own recipe copied before it is changed, the photo's own tone model kept, and previews measured before one batch is proposed. |
+| [`tanframe-retouch-portraits`](skills/tanframe-retouch-portraits) | Light skin, eye and teeth work with Smart Masks. A trial crop to check each face up close, because whole-photo previews and numbers hide plastic skin. |
+| [`tanframe-style-match`](skills/tanframe-style-match) | The photographer's own learned style on a new shoot. What the training score really says, then proposals compared with delivered finals in the same kind of light. |
+| [`tanframe-shoot-safety-audit`](skills/tanframe-shoot-safety-audit) | Before a card is formatted. Every card, copy and backup reported as TanFrame judges it, and never "safe" for a card TanFrame has not read. |
+
+Previews and file names go to your AI provider. Check that you may share a client's photos that way.
 
 ## What these skills are not
 

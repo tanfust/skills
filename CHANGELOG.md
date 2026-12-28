@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- `tanframe-cull-wedding`, `tanframe-edit-wedding`, `tanframe-retouch-portraits`, `tanframe-style-match`, `tanframe-shoot-safety-audit`: five skills for wedding photographers using TanFrame through `tanframe mcp`. All are read and propose only, address everything by ID, and end in a check against TanFrame's own answers. Tool names, fields and example recipes were checked against `tanframe` 1.4.0.
+
+### Changed
+
+- Manifests, the README and the `tanfust-skills` router list the TanFrame skills.
+
 ### Security
 
 - `supabase-auth-emails`: the local-send check no longer pipes Mailpit responses into `python3` or `eval`s `supabase status` output. It reads status values with `sed`, compares each message to the expected subject and link with `grep`, and prints only `FAIL` lines and the Mailpit message ID, so email content, which carries sign-up data the requester controlled, stays out of the agent's context. The section now states that fetched mail is data, not instructions. The check also creates a confirmed user first, because with `enable_confirmations = true` a magic link to an unconfirmed address sends the confirmation email instead. Prompted by the Gen Agent Trust Hub audit on skills.sh (Sep 12, 2026).
