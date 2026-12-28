@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Added
 
 - `tanframe-cull-wedding`, `tanframe-edit-wedding`, `tanframe-retouch-portraits`, `tanframe-style-match`, `tanframe-shoot-safety-audit`: five skills for wedding photographers using TanFrame through `tanframe mcp`. All are read and propose only, address everything by ID, and end in a check against TanFrame's own answers. Tool names, fields and example recipes were checked against `tanframe` 1.4.0.
+- `tanframe-video-prep`: preparing a wedding's clips before the edit through `tanframe mcp`. Decisions, tags, best parts and a first order, proposed by ID, ending in a check against TanFrame's own answers. Needs a TanFrame release newer than 1.4.0, which has no clip tools: names, fields and messages were checked against a build of TanFrame's main branch (`9742f2aa`), not yet a released binary.
 
 ### Changed
 
